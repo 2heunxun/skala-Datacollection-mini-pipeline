@@ -4,5 +4,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .idea/
+piplist.txt
+todo.md
 
 # data/ 산출물(csv/parquet)은 제출용 결과물이므로 커밋에 포함시킴 (ignore 하지 않음)
