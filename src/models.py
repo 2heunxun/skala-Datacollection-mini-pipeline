@@ -14,8 +14,8 @@ class WeatherHourly(BaseModel):
     """Open-Meteo 시간별 날씨 한 시점의 검증된 레코드."""
 
     time: datetime
-    temperature_2m: float = Field(ge=-50, le=60)
-    precipitation_probability: int = Field(ge=0, le=100)
+    temperature_2m: float = Field(ge=-50, le=60)  # 기온 검증 범위(°C)
+    precipitation_probability: int = Field(ge=0, le=100)  # 강수확률 검증 범위(%)
 
 
 class CountryInfo(BaseModel):
@@ -42,8 +42,7 @@ class IpInfo(BaseModel):
 def parse_weather(raw: dict) -> tuple[list[WeatherHourly], int, int]:
     """Open-Meteo 응답의 hourly 배열들을 시각별로 묶어 WeatherHourly로 검증한다.
 
-    Returns:
-        (검증 통과 레코드 리스트, 성공 건수, 실패 건수)
+    return(검증 통과 레코드 리스트, 성공 건수, 실패 건수)
     """
     hourly = raw["hourly"]
     times = hourly["time"]
@@ -74,8 +73,7 @@ def parse_weather(raw: dict) -> tuple[list[WeatherHourly], int, int]:
 def parse_country(raw: dict) -> tuple[list[CountryInfo], int, int]:
     """countries.dev 응답(국가 1건)을 CountryInfo로 검증한다.
 
-    Returns:
-        (검증 통과 레코드 리스트, 성공 건수, 실패 건수)
+    return(검증 통과 레코드 리스트, 성공 건수, 실패 건수)
     """
     try:
         record = CountryInfo(
@@ -135,7 +133,9 @@ async def _demo() -> None:
     bad_hourly["temperature_2m"] = [999.0, *bad_hourly["temperature_2m"][1:]]
     bad_weather = {**weather_raw, "hourly": bad_hourly}
     _, ok, fail = parse_weather(bad_weather)
-    print(f"고의 오류 포함 weather 검증 결과: 성공 {ok}건 / 실패 {fail}건 (1건 실패 예상)")
+    print(
+        f"고의 오류 포함 weather 검증 결과: 성공 {ok}건 / 실패 {fail}건 (1건 실패 예상)"
+    )
 
 
 if __name__ == "__main__":

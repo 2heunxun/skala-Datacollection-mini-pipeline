@@ -46,6 +46,7 @@ def benchmark_save(df: pd.DataFrame, name: str, repeat: int = REPEAT) -> list[di
         write_times = []
         read_times = []
         for _ in range(repeat):
+            # 쓰기/읽기 각각 perf_counter로 측정 후 나중에 평균을 낸다
             start = time.perf_counter()
             writer(path)
             write_times.append(time.perf_counter() - start)

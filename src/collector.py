@@ -51,6 +51,7 @@ async def fetch_all_concurrent() -> tuple[object, object, object, float]:
     """
     async with httpx.AsyncClient(timeout=TIMEOUT) as client:
         start = time.perf_counter()
+        # 3개 코루틴을 순차 await 없이 동시에 실행 (핵심 요구사항)
         weather, country, ip = await asyncio.gather(
             fetch_weather(client),
             fetch_country(client),
